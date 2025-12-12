@@ -7,6 +7,27 @@
 
 #include "common.hpp"
 
+#include <chrono>
+
+#define BENCHMARK_START() \
+    auto _benchmarkStart = std::chrono::high_resolution_clock::now(); \
+    auto _benchmarkLapStart = std::chrono::high_resolution_clock::now()
+
+#define BENCHMARK_LAP() \
+    printf("\t\tTook %0.3fms\n",                               \
+        std::chrono::duration_cast<std::chrono::duration<double, std::milli>>( \
+            std::chrono::high_resolution_clock::now() - _benchmarkLapStart        \
+        ).count()                                                              \
+    ); \
+    _benchmarkLapStart = std::chrono::high_resolution_clock::now()
+
+#define BENCHMARK_END() \
+    printf("\t\tTook %0.3fms total\n",                               \
+        std::chrono::duration_cast<std::chrono::duration<double, std::milli>>( \
+            std::chrono::high_resolution_clock::now() - _benchmarkStart        \
+        ).count()                                                              \
+    )
+
 struct Rectangle {
     Point a;
     Point b;
@@ -44,6 +65,7 @@ void part2(std::string filename)
     int64_t min_y = -1;
 
     printf("\tLoading file\n");
+    BENCHMARK_START();
     while(std::getline(myfile, line)) {
         Point p = {
             .x = atol(line.substr(0, line.find(',')).c_str()),
@@ -67,6 +89,7 @@ void part2(std::string filename)
         points.push_back(p);
     }
     printf("\tFile Loaded:\n");
+    BENCHMARK_LAP();
 
 
     printf("\tBuilding tile map\n");
@@ -162,17 +185,19 @@ void part2(std::string filename)
     for (int i = 0; i < points.size(); ++i) {
         for(int j = i + 1; j < points.size(); ++j) {
             int64_t a = area(points[i], points[j]);
-            areas.push_back(Rectangle(points[i], points[j], a));
+            areas.push_back(Rectangle{points[i], points[j], a});
         }
     }
 
     printf("\tAreas calculated\n");
+    BENCHMARK_LAP();
 
     printf("\tSorting areas\n");
 
     std::sort(areas.begin(), areas.end(), sort_rect);
 
     printf("\tAreas sorted\n");
+    BENCHMARK_LAP();
 
     printf("\tGetting max vaid area\n");
 
@@ -213,8 +238,9 @@ void part2(std::string filename)
         }
     }
 
-
     printf("\tMax area: %ld\n", max_area);
+    BENCHMARK_LAP();
+    BENCHMARK_END();
 
     // bool running = true;
 
