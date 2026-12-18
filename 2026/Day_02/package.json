@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "fs": "^0.0.1-security"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "clean": "rm -rf build",
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dvl": "npm run clean && npm run build && npm run start"
+  }
+}

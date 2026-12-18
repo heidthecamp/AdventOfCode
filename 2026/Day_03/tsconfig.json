@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "module": "esnext",
+        "noImplicitAny": true,
+        "removeComments": true,
+        "preserveConstEnums": true,
+        "sourceMap": true,
+        "types": ["node"],
+        "outDir": "build",
+        "rootDir": "src/",
+        "resolveJsonModule": false
+    },
+    "paths": [
+        "src/**/*",
+    ]
+}
